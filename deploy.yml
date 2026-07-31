@@ -1,0 +1,97 @@
+name: Build, verify and deploy
+
+# The order here is the point. Nothing deploys unless the seal is intact and the
+# two engines agree, because the demo's whole argument is that they do.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # tags, so the published hash can be checked
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Compile the engine
+        run: |
+          mkdir -p build/classes
+          javac -d build/classes $(find engine/src/main/java -name "*.java")
+
+      - name: Verify the ruleset seal
+        run: java -cp build/classes dev.tervin.ftl.Seal rules --check
+
+      - name: Regenerate fixtures from the Java engine
+        run: java -cp build/classes dev.tervin.ftl.Fixtures rules/ruleset.reference.v1.json web/fixtures.json
+
+      - name: Fail if the committed fixtures were stale
+        run: |
+          if ! git diff --quiet -- web/fixtures.json; then
+            echo "::error::web/fixtures.json is out of date. Regenerate and commit it:"
+            echo "::error::  java -cp build/classes dev.tervin.ftl.Fixtures rules/ruleset.reference.v1.json web/fixtures.json"
+            git --no-pager diff --stat -- web/fixtures.json
+            exit 1
+          fi
+
+      - name: Conformance — the browser evaluator must match Java exactly
+        run: node tools/conformance.mjs
+
+      - name: Confirm the ruleset hash is attested in a git tag
+        run: |
+          HASH=$(node -e "console.log(require('./rules/registry.json').rulesets[0].sha256)")
+          echo "ruleset sha256: $HASH"
+          if git tag -l --format='%(contents)' | grep -qF "$HASH"; then
+            echo "Hash found in a git tag. Independently attested."
+          else
+            echo "::warning::No git tag mentions $HASH. Tag it so the hash lives outside the deployed tree:"
+            echo "::warning::  git tag -a rules-\$(date +%F) -m \"ruleset sha256 $HASH\" && git push --tags"
+          fi
+
+      - name: Assemble the Pages artifact
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p _site
+          cp -r web/* _site/
+          mkdir -p _site/rules
+          cp rules/*.json _site/rules/
+          # the page fetches ../rules/… from /web/; flatten so it resolves at the site root
+          sed -i "s|'../rules/|'./rules/|g" _site/index.html
+          test -f _site/fixtures.json && test -f _site/rules/ruleset.reference.v1.json
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _site
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,250 @@
+{
+  "generatedBy": "dev.tervin.ftl.Fixtures",
+  "generatedOn": "2026-07-31T18:06:36.544047877Z",
+  "note": "Authoritative output from the Java engine. The browser evaluator must reproduce this exactly.",
+  "ruleset": {
+    "id": "reference",
+    "version": "1.0.0",
+    "sha256": "c9a1c111053f96254b55e405d4ed9308efc70a80eca643a5f951e883c6077f99",
+    "authoringStatus": "reference"
+  },
+  "scenarios": [
+    {
+      "id": "clean",
+      "title": "A compliant week",
+      "description": "Four duties, three sectors each, generous rest. Nothing should fire.",
+      "params": { "days": 4, "sectorsPerDay": 3, "peakSectors": 3, "restHours": 14 },
+      "request": {
+        "requestId": "req-clean",
+        "crewId": "CRW-4471",
+        "rosterId": "ROS-2026-06",
+        "rulesetId": "reference",
+        "rulesetVersion": "1.0.0",
+        "customAttributes": { "daily_flying_hours": 0.0 },
+        "roster": {
+          "dutyCount": 4,
+          "legCount": 12,
+          "duties": [
+            { "dutyId": "DTY-0", "reportTime": "2026-06-01T05:00:00Z", "releaseTime": "2026-06-01T13:30:00Z", "sectors": 3 },
+            { "dutyId": "DTY-1", "reportTime": "2026-06-02T03:30:00Z", "releaseTime": "2026-06-02T12:00:00Z", "sectors": 3 },
+            { "dutyId": "DTY-2", "reportTime": "2026-06-03T02:00:00Z", "releaseTime": "2026-06-03T10:30:00Z", "sectors": 3 },
+            { "dutyId": "DTY-3", "reportTime": "2026-06-04T00:30:00Z", "releaseTime": "2026-06-04T09:00:00Z", "sectors": 3 }
+          ]
+        }
+      },
+      "response": {
+        "requestId": "req-clean",
+        "rulesetId": "reference",
+        "rulesetVersion": "1.0.0",
+        "rulesetSha256": "c9a1c111053f96254b55e405d4ed9308efc70a80eca643a5f951e883c6077f99",
+        "hasHardViolations": false,
+        "violations": [
+        ],
+        "computedValues": [
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-0", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-1", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-2", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-3", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "rolling_28d_block_hours", "scope": "CREW", "subjectId": "CRW-4471", "value": 19.0, "unit": "HOURS" }
+        ],
+        "stats": { "rulesEvaluated": 10, "dutiesExamined": 4, "legsExamined": 12 }
+      }
+    },
+    {
+      "id": "long-day",
+      "title": "One overlong duty",
+      "description": "Seven sectors on day four pushes duty and FDP past their ceilings.",
+      "params": { "days": 5, "sectorsPerDay": 3, "peakSectors": 7, "restHours": 14 },
+      "request": {
+        "requestId": "req-long-day",
+        "crewId": "CRW-4471",
+        "rosterId": "ROS-2026-06",
+        "rulesetId": "reference",
+        "rulesetVersion": "1.0.0",
+        "customAttributes": { "daily_flying_hours": 0.0 },
+        "roster": {
+          "dutyCount": 5,
+          "legCount": 19,
+          "duties": [
+            { "dutyId": "DTY-0", "reportTime": "2026-06-01T05:00:00Z", "releaseTime": "2026-06-01T13:30:00Z", "sectors": 3 },
+            { "dutyId": "DTY-1", "reportTime": "2026-06-02T03:30:00Z", "releaseTime": "2026-06-02T12:00:00Z", "sectors": 3 },
+            { "dutyId": "DTY-2", "reportTime": "2026-06-03T02:00:00Z", "releaseTime": "2026-06-03T10:30:00Z", "sectors": 3 },
+            { "dutyId": "DTY-3", "reportTime": "2026-06-04T00:30:00Z", "releaseTime": "2026-06-04T18:20:00Z", "sectors": 7 },
+            { "dutyId": "DTY-4", "reportTime": "2026-06-05T08:20:00Z", "releaseTime": "2026-06-05T16:50:00Z", "sectors": 3 }
+          ]
+        }
+      },
+      "response": {
+        "requestId": "req-long-day",
+        "rulesetId": "reference",
+        "rulesetVersion": "1.0.0",
+        "rulesetSha256": "c9a1c111053f96254b55e405d4ed9308efc70a80eca643a5f951e883c6077f99",
+        "hasHardViolations": true,
+        "violations": [
+          { "ruleId": "ref.max.duty", "ruleRef": "REF-003", "scope": "DUTY", "subjectId": "DTY-3", "severity": "VIOLATION", "actual": 17.83, "limit": 14.0, "unit": "HOURS", "message": "Duty DTY-3 of 17.83h exceeds the 14h maximum" },
+          { "ruleId": "ref.fdp.table", "ruleRef": "REF-004", "scope": "DUTY", "subjectId": "DTY-3", "severity": "VIOLATION", "actual": 17.33, "limit": 10.0, "unit": "HOURS", "message": "FDP of 17.33h on duty DTY-3 exceeds the 10h maximum for report band 1800-0559 with 5+ sectors" },
+          { "ruleId": "ref.rest.min", "ruleRef": "REF-005", "scope": "DUTY", "subjectId": "DTY-4", "severity": "VIOLATION", "actual": 14.0, "limit": 17.83, "unit": "HOURS", "message": "Rest of 14h before duty DTY-4 is less than the 17.83h minimum" },
+          { "ruleId": "ref.count.sectors", "ruleRef": "REF-006", "scope": "DUTY", "subjectId": "DTY-3", "severity": "BREACH_POLICY", "actual": 7.0, "limit": 6.0, "unit": "COUNT", "message": "Duty DTY-3 has 7 sectors, above the operator maximum of 6" }
+        ],
+        "computedValues": [
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-0", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-1", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-2", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-3", "value": 11.08, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-4", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "rolling_28d_block_hours", "scope": "CREW", "subjectId": "CRW-4471", "value": 30.08, "unit": "HOURS" }
+        ],
+        "stats": { "rulesEvaluated": 10, "dutiesExamined": 5, "legsExamined": 19 }
+      }
+    },
+    {
+      "id": "short-rest",
+      "title": "Insufficient rest",
+      "description": "Rest cut to seven hours, below both the fixed floor and the preceding duty length.",
+      "params": { "days": 4, "sectorsPerDay": 3, "peakSectors": 3, "restHours": 7 },
+      "request": {
+        "requestId": "req-short-rest",
+        "crewId": "CRW-4471",
+        "rosterId": "ROS-2026-06",
+        "rulesetId": "reference",
+        "rulesetVersion": "1.0.0",
+        "customAttributes": { "daily_flying_hours": 0.0 },
+        "roster": {
+          "dutyCount": 4,
+          "legCount": 12,
+          "duties": [
+            { "dutyId": "DTY-0", "reportTime": "2026-06-01T05:00:00Z", "releaseTime": "2026-06-01T13:30:00Z", "sectors": 3 },
+            { "dutyId": "DTY-1", "reportTime": "2026-06-01T20:30:00Z", "releaseTime": "2026-06-02T05:00:00Z", "sectors": 3 },
+            { "dutyId": "DTY-2", "reportTime": "2026-06-02T12:00:00Z", "releaseTime": "2026-06-02T20:30:00Z", "sectors": 3 },
+            { "dutyId": "DTY-3", "reportTime": "2026-06-03T03:30:00Z", "releaseTime": "2026-06-03T12:00:00Z", "sectors": 3 }
+          ]
+        }
+      },
+      "response": {
+        "requestId": "req-short-rest",
+        "rulesetId": "reference",
+        "rulesetVersion": "1.0.0",
+        "rulesetSha256": "c9a1c111053f96254b55e405d4ed9308efc70a80eca643a5f951e883c6077f99",
+        "hasHardViolations": true,
+        "violations": [
+          { "ruleId": "ref.rest.min", "ruleRef": "REF-005", "scope": "DUTY", "subjectId": "DTY-1", "severity": "VIOLATION", "actual": 7.0, "limit": 12.0, "unit": "HOURS", "message": "Rest of 7h before duty DTY-1 is less than the 12h minimum" },
+          { "ruleId": "ref.rest.min", "ruleRef": "REF-005", "scope": "DUTY", "subjectId": "DTY-2", "severity": "VIOLATION", "actual": 7.0, "limit": 12.0, "unit": "HOURS", "message": "Rest of 7h before duty DTY-2 is less than the 12h minimum" },
+          { "ruleId": "ref.rest.min", "ruleRef": "REF-005", "scope": "DUTY", "subjectId": "DTY-3", "severity": "VIOLATION", "actual": 7.0, "limit": 12.0, "unit": "HOURS", "message": "Rest of 7h before duty DTY-3 is less than the 12h minimum" }
+        ],
+        "computedValues": [
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-0", "value": 9.5, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-2", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-3", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "rolling_28d_block_hours", "scope": "CREW", "subjectId": "CRW-4471", "value": 19.0, "unit": "HOURS" }
+        ],
+        "stats": { "rulesEvaluated": 10, "dutiesExamined": 4, "legsExamined": 12 }
+      }
+    },
+    {
+      "id": "consecutive",
+      "title": "Too many consecutive days",
+      "description": "Eight consecutive duty days against a maximum of six.",
+      "params": { "days": 8, "sectorsPerDay": 3, "peakSectors": 3, "restHours": 14 },
+      "request": {
+        "requestId": "req-consecutive",
+        "crewId": "CRW-4471",
+        "rosterId": "ROS-2026-06",
+        "rulesetId": "reference",
+        "rulesetVersion": "1.0.0",
+        "customAttributes": { "daily_flying_hours": 0.0 },
+        "roster": {
+          "dutyCount": 8,
+          "legCount": 24,
+          "duties": [
+            { "dutyId": "DTY-0", "reportTime": "2026-06-01T05:00:00Z", "releaseTime": "2026-06-01T13:30:00Z", "sectors": 3 },
+            { "dutyId": "DTY-1", "reportTime": "2026-06-02T03:30:00Z", "releaseTime": "2026-06-02T12:00:00Z", "sectors": 3 },
+            { "dutyId": "DTY-2", "reportTime": "2026-06-03T02:00:00Z", "releaseTime": "2026-06-03T10:30:00Z", "sectors": 3 },
+            { "dutyId": "DTY-3", "reportTime": "2026-06-04T00:30:00Z", "releaseTime": "2026-06-04T09:00:00Z", "sectors": 3 },
+            { "dutyId": "DTY-4", "reportTime": "2026-06-04T23:00:00Z", "releaseTime": "2026-06-05T07:30:00Z", "sectors": 3 },
+            { "dutyId": "DTY-5", "reportTime": "2026-06-05T21:30:00Z", "releaseTime": "2026-06-06T06:00:00Z", "sectors": 3 },
+            { "dutyId": "DTY-6", "reportTime": "2026-06-06T20:00:00Z", "releaseTime": "2026-06-07T04:30:00Z", "sectors": 3 },
+            { "dutyId": "DTY-7", "reportTime": "2026-06-07T18:30:00Z", "releaseTime": "2026-06-08T03:00:00Z", "sectors": 3 }
+          ]
+        }
+      },
+      "response": {
+        "requestId": "req-consecutive",
+        "rulesetId": "reference",
+        "rulesetVersion": "1.0.0",
+        "rulesetSha256": "c9a1c111053f96254b55e405d4ed9308efc70a80eca643a5f951e883c6077f99",
+        "hasHardViolations": false,
+        "violations": [
+          { "ruleId": "ref.seq.consecutive.duty", "ruleRef": "REF-007", "scope": "ROSTER", "subjectId": "ROS-2026-06", "severity": "BREACH_POLICY", "actual": 7.0, "limit": 6.0, "unit": "COUNT", "message": "7 consecutive duty days from 2026-06-01T00:00:00Z exceeds the maximum of 6" }
+        ],
+        "computedValues": [
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-0", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-1", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-2", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-3", "value": 9.5, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-5", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-6", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-7", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "rolling_28d_block_hours", "scope": "CREW", "subjectId": "CRW-4471", "value": 38.0, "unit": "HOURS" }
+        ],
+        "stats": { "rulesEvaluated": 10, "dutiesExamined": 8, "legsExamined": 24 }
+      }
+    },
+    {
+      "id": "compound",
+      "title": "Several breaches at once",
+      "description": "The demo roster: a long run, an overloaded day, and a tight turnaround.",
+      "params": { "days": 8, "sectorsPerDay": 3, "peakSectors": 7, "restHours": 7 },
+      "request": {
+        "requestId": "req-compound",
+        "crewId": "CRW-4471",
+        "rosterId": "ROS-2026-06",
+        "rulesetId": "reference",
+        "rulesetVersion": "1.0.0",
+        "customAttributes": { "daily_flying_hours": 0.0 },
+        "roster": {
+          "dutyCount": 8,
+          "legCount": 28,
+          "duties": [
+            { "dutyId": "DTY-0", "reportTime": "2026-06-01T05:00:00Z", "releaseTime": "2026-06-01T13:30:00Z", "sectors": 3 },
+            { "dutyId": "DTY-1", "reportTime": "2026-06-01T20:30:00Z", "releaseTime": "2026-06-02T05:00:00Z", "sectors": 3 },
+            { "dutyId": "DTY-2", "reportTime": "2026-06-02T12:00:00Z", "releaseTime": "2026-06-02T20:30:00Z", "sectors": 3 },
+            { "dutyId": "DTY-3", "reportTime": "2026-06-03T03:30:00Z", "releaseTime": "2026-06-03T21:20:00Z", "sectors": 7 },
+            { "dutyId": "DTY-4", "reportTime": "2026-06-04T04:20:00Z", "releaseTime": "2026-06-04T12:50:00Z", "sectors": 3 },
+            { "dutyId": "DTY-5", "reportTime": "2026-06-04T19:50:00Z", "releaseTime": "2026-06-05T04:20:00Z", "sectors": 3 },
+            { "dutyId": "DTY-6", "reportTime": "2026-06-05T11:20:00Z", "releaseTime": "2026-06-05T19:50:00Z", "sectors": 3 },
+            { "dutyId": "DTY-7", "reportTime": "2026-06-06T02:50:00Z", "releaseTime": "2026-06-06T11:20:00Z", "sectors": 3 }
+          ]
+        }
+      },
+      "response": {
+        "requestId": "req-compound",
+        "rulesetId": "reference",
+        "rulesetVersion": "1.0.0",
+        "rulesetSha256": "c9a1c111053f96254b55e405d4ed9308efc70a80eca643a5f951e883c6077f99",
+        "hasHardViolations": true,
+        "violations": [
+          { "ruleId": "ref.max.duty", "ruleRef": "REF-003", "scope": "DUTY", "subjectId": "DTY-3", "severity": "VIOLATION", "actual": 17.83, "limit": 14.0, "unit": "HOURS", "message": "Duty DTY-3 of 17.83h exceeds the 14h maximum" },
+          { "ruleId": "ref.fdp.table", "ruleRef": "REF-004", "scope": "DUTY", "subjectId": "DTY-3", "severity": "VIOLATION", "actual": 17.33, "limit": 10.0, "unit": "HOURS", "message": "FDP of 17.33h on duty DTY-3 exceeds the 10h maximum for report band 1800-0559 with 5+ sectors" },
+          { "ruleId": "ref.rest.min", "ruleRef": "REF-005", "scope": "DUTY", "subjectId": "DTY-1", "severity": "VIOLATION", "actual": 7.0, "limit": 12.0, "unit": "HOURS", "message": "Rest of 7h before duty DTY-1 is less than the 12h minimum" },
+          { "ruleId": "ref.rest.min", "ruleRef": "REF-005", "scope": "DUTY", "subjectId": "DTY-2", "severity": "VIOLATION", "actual": 7.0, "limit": 12.0, "unit": "HOURS", "message": "Rest of 7h before duty DTY-2 is less than the 12h minimum" },
+          { "ruleId": "ref.rest.min", "ruleRef": "REF-005", "scope": "DUTY", "subjectId": "DTY-3", "severity": "VIOLATION", "actual": 7.0, "limit": 12.0, "unit": "HOURS", "message": "Rest of 7h before duty DTY-3 is less than the 12h minimum" },
+          { "ruleId": "ref.rest.min", "ruleRef": "REF-005", "scope": "DUTY", "subjectId": "DTY-4", "severity": "VIOLATION", "actual": 7.0, "limit": 17.83, "unit": "HOURS", "message": "Rest of 7h before duty DTY-4 is less than the 17.83h minimum" },
+          { "ruleId": "ref.rest.min", "ruleRef": "REF-005", "scope": "DUTY", "subjectId": "DTY-5", "severity": "VIOLATION", "actual": 7.0, "limit": 12.0, "unit": "HOURS", "message": "Rest of 7h before duty DTY-5 is less than the 12h minimum" },
+          { "ruleId": "ref.rest.min", "ruleRef": "REF-005", "scope": "DUTY", "subjectId": "DTY-6", "severity": "VIOLATION", "actual": 7.0, "limit": 12.0, "unit": "HOURS", "message": "Rest of 7h before duty DTY-6 is less than the 12h minimum" },
+          { "ruleId": "ref.rest.min", "ruleRef": "REF-005", "scope": "DUTY", "subjectId": "DTY-7", "severity": "VIOLATION", "actual": 7.0, "limit": 12.0, "unit": "HOURS", "message": "Rest of 7h before duty DTY-7 is less than the 12h minimum" },
+          { "ruleId": "ref.count.sectors", "ruleRef": "REF-006", "scope": "DUTY", "subjectId": "DTY-3", "severity": "BREACH_POLICY", "actual": 7.0, "limit": 6.0, "unit": "COUNT", "message": "Duty DTY-3 has 7 sectors, above the operator maximum of 6" }
+        ],
+        "computedValues": [
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-0", "value": 9.5, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-2", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-3", "value": 11.08, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-4", "value": 9.5, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-6", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "daily_flying_hours", "scope": "DUTY", "subjectId": "DTY-7", "value": 4.75, "unit": "HOURS" },
+          { "attribute": "rolling_28d_block_hours", "scope": "CREW", "subjectId": "CRW-4471", "value": 44.33, "unit": "HOURS" }
+        ],
+        "stats": { "rulesEvaluated": 10, "dutiesExamined": 8, "legsExamined": 28 }
+      }
+    }
+  ]
+}
